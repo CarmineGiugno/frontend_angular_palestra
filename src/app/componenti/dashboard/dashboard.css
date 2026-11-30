@@ -1,0 +1,13 @@
+.example-container {
+  min-height: 90vh;
+  height: 200px;
+  margin: 10px;
+  border: 1px solid #555;
+  background: #eee;
+}
+.active{
+    background-color: grey;
+}
+.example-spacer {
+  flex: 1 1 auto;
+}

@@ -1,0 +1,31 @@
+<mat-toolbar>
+  <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Centro sportivo</span>
+  <span class="example-spacer"></span>
+
+  <button matIconButton class="example-icon" aria-label="login"
+            [routerLink]="['/login']">
+    <mat-icon>login</mat-icon>
+  </button>
+
+  <button matIconButton class="example-icon" aria-label="Example icon-button with share icon"
+            (click)="logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+<mat-drawer-container class="example-container">
+  <mat-drawer mode="side" [opened]="auth.isRoleAdmin()">
+    <mat-list role="list">
+        <mat-list-item role="listitem" routerLink="listSocio" [routerLinkActive]="'active'">List Socio</mat-list-item>
+        @if (auth.isRoleAdmin()){
+        <mat-list-item role="listitem" routerLink="attivita" [routerLinkActive]="'active'">Attività</mat-list-item>
+        <mat-list-item role="listitem" routerLink="utenteManager" [routerLinkActive]="'active'">Gestione utente</mat-list-item>
+        }
+    </mat-list>
+   </mat-drawer>
+  <mat-drawer-content>
+    <router-outlet></router-outlet>
+  </mat-drawer-content>
+</mat-drawer-container>
