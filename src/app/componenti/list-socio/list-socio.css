@@ -1,0 +1,18 @@
+.container{
+    display:flex;
+    justify-content: center;
+    width: 100%;
+}
+.example-card{
+    width: 100%;
+}
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.search-button {
+    margin-left: auto;
+}
