@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { UtilitiesServices } from '../../services/utilities-services';
 import { SceltaUpdate } from '../../dialogs/scelta-update/scelta-update';
+import { SocioUpdate } from '../../dialogs/socio-update/socio-update';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatLabel, MatFormFieldModule, MatSelectModule, 
@@ -54,7 +55,20 @@ export class ListSocio implements OnInit{
     dialogRef.afterClosed()
       .subscribe(r => {
         console.log(r);
+        if (r === 'update') this.eseguoUpdate(row)
       })
 
+  }
+  eseguoUpdate(row:any){
+    let dialogRef = this.util.openDialog(SocioUpdate,
+      {
+        socio:row
+      },{
+        width: '800px',
+        maxWidth: '90vw',
+        height: 'auto',
+        maxHeight: '100vw'
+      }
+    )
   }
 }

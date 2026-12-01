@@ -64,7 +64,7 @@
                         <td>
                             {{socio.certificato == null ? 'senza' : socio.certificato.tipo }}
                         </td>      
-                        <td>{{socio.abbonamento.length > 0 ? 'abbonamenti attivi' : 'nessun abbonamento'}}</td>
+                        <td>{{socio.abbonamento?.length > 0 ? 'abbonamenti attivi' : 'nessun abbonamento'}}</td>
                     </tr>
         }
                 </tbody>    

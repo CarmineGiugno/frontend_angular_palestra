@@ -1,5 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
+import { tap } from 'rxjs';
 
 @Service()
 export class SocioServices {
@@ -20,6 +21,9 @@ export class SocioServices {
                     this.socio.set(r);
                 })
             })
-
+    }
+    update(body:{}){
+        this.http.patch(this.url + "update", body)
+            .pipe(tap(() => this.list()));
     }
 }

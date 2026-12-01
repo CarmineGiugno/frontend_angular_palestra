@@ -1,0 +1,28 @@
+.center-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.dialog-container {
+    position: relative;
+}
+.dialog-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+}
+h2[mat-dialog-title] {
+    padding-right: 56px;
+}
+.form-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.button-group{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 12px;
+}
