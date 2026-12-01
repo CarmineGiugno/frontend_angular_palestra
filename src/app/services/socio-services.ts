@@ -10,10 +10,10 @@ export class SocioServices {
 
     socio = signal<any | null>([{}]);
 
-    list(nome?:string, cosgnome?:string, attivita?:number){
+    list(nome?:string, cognome?:string, attivita?:number){
         let params = new HttpParams();
         if (nome) params = params.set("nome", nome);
-        if (cosgnome) params = params.set("cognome", cosgnome);
+        if (cognome) params = params.set("cognome", cognome);
         if (attivita) params =params.set("attivita", attivita);
         this.http.get(this.url + "list", {params})
             .subscribe({
@@ -22,8 +22,14 @@ export class SocioServices {
                 })
             })
     }
+
+    create(body:{}){
+        return this.http.post(this.url + "create", body)
+            .pipe(tap(() => this.list()));
+    }
+
     update(body:{}){
-        this.http.patch(this.url + "update", body)
+        return this.http.patch(this.url + "update", body)
             .pipe(tap(() => this.list()));
     }
 }

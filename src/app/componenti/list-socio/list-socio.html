@@ -1,9 +1,12 @@
 <div class="container">
     <mat-card class="example-card mt-4" appearance="outlined">
-        <mat-card-header>
+        <mat-card-header class="header-row">
             <mat-card-title>Elenco Soci</mat-card-title>
+            @if (auth.isLogged()){
+              <button mat-raised-button color="primary" (click)="newSocio()">Create</button>
+            }
         </mat-card-header>
-        <mat-card-content>
+        <mat-card-content class="mt-2">
             <div class="search-row">
                 <mat-form-field>
                     <mat-label>Nome</mat-label>

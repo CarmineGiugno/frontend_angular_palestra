@@ -16,7 +16,7 @@
   </button>
 </mat-toolbar>
 <mat-drawer-container class="example-container">
-  <mat-drawer mode="side" [opened]="auth.isRoleAdmin()">
+  <mat-drawer mode="side" [opened]="auth.isRoleAdmin()" class="side-menu">
     <mat-list role="list">
         <mat-list-item role="listitem" routerLink="listSocio" [routerLinkActive]="'active'">List Socio</mat-list-item>
         @if (auth.isRoleAdmin()){

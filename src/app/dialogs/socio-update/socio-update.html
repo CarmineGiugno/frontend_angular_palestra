@@ -2,7 +2,7 @@
     <button mat-icon-button mat-dialog-close class="dialog-close-btn">
         <mat-icon>close</mat-icon>
     </button>
-    <h2 mat-dialog-title>Aggiornamento Socio</h2>
+    <h2 mat-dialog-title>{{mod === 'U' ? 'Aggiornamento socio' : 'Create Socio'}}</h2>
     <mat-dialog-content class="center-content">
         <form [formGroup]="updateForm" (ngSubmit)="onSubmit()" class="form-container">
             <mat-form-field>
@@ -29,7 +29,7 @@
             }
             <div class="button-group">
                 <button mat-raised-button color="primary" type="submit" 
-                    [disabled]="updateForm.invalid">Aggiornamento</button>
+                    [disabled]="updateForm.invalid">{{mod === 'U' ? 'Aggiornamento' : 'Create'}}</button>
             </div>
 
         </form>

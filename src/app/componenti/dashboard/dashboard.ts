@@ -21,6 +21,6 @@ export class Dashboard {
 
   logout(){
     this.auth.resetAll();
-    this.routing.navigate(['login']);
+    this.routing.navigate(['dash']);
   }
 }

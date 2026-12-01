@@ -1,9 +1,12 @@
-import { Service } from '@angular/core';
+import { Service, signal } from '@angular/core';
 
 @Service()
 export class AuthService {
+    isLogged = signal(false);
+
     setAutentificated(): void {
         localStorage.setItem("isLogged", "1");
+        this.isLogged.set(true);
     }
 
     setAdmin(): void {
@@ -17,10 +20,12 @@ export class AuthService {
     resetAll(): void {
         localStorage.removeItem("isLogged");
         localStorage.removeItem("isAdmin");
+        this.isLogged.set(false);
     }
 
     isAutentificated(): boolean {
         return localStorage.getItem("isLogged") === "1";
+
     }
 
     isRoleAdmin(): boolean {
