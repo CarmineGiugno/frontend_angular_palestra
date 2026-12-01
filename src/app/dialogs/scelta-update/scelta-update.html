@@ -1,0 +1,14 @@
+<div class="container dialog-container">
+    <button mat-icon-button mat-dialog-close class="dialog-close-btn">
+        <mat-icon>close</mat-icon>
+    </button>
+    <h2 mat-dialog-title>Cosa volete aggiornare?</h2>
+    <mat-dialog-content class="center-content">
+        <mat-button-toggle-group name="updateType" aria-label="Tipo update" [(ngModel)]="updateType"
+            (change)="onUpdateTypeChange()">
+            <mat-button-toggle value="update">Socio</mat-button-toggle>
+            <mat-button-toggle value="certificato">Certificato</mat-button-toggle>
+            <mat-button-toggle value="abbonamento">Abbonamento</mat-button-toggle>
+        </mat-button-toggle-group>       
+    </mat-dialog-content>
+</div>

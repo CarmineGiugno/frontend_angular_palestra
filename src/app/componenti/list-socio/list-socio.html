@@ -56,7 +56,7 @@
                 </thead>
                 <tbody>
         @for (socio of socioList; track socio.id){
-                    <tr>
+                    <tr (click)="onSocioSelected(socio)" class="clickable-row">
                         <td>{{socio.nome}}</td>
                         <td>{{socio.cognome}}</td>
                         <td>{{socio.email}}</td>

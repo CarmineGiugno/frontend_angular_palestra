@@ -8,6 +8,8 @@ import { AttivitaServices } from '../../services/attivita-services';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { UtilitiesServices } from '../../services/utilities-services';
+import { SceltaUpdate } from '../../dialogs/scelta-update/scelta-update';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatLabel, MatFormFieldModule, MatSelectModule, 
@@ -19,6 +21,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class ListSocio implements OnInit{
   private readonly socioS = inject(SocioServices);
   private readonly attivitaS = inject(AttivitaServices);
+  private readonly util = inject(UtilitiesServices);
   
   nome:any = null;
   cognome:any = null;
@@ -38,5 +41,20 @@ export class ListSocio implements OnInit{
   search(){
     console.log("nome:" + this.nome + " cognome:" + this.cognome + " attivita:" + this.attivita)
     this.socioS.list(this.nome, this.cognome, this.attivita);
+  }
+
+  onSocioSelected(row:any){
+    console.log(row);
+    let dialogRef = this.util.openDialog(SceltaUpdate, null, {
+      width: '400px',
+      maxWidth: '90vw',
+      height: 'auto',
+      maxHeight: '100vw'
+    });
+    dialogRef.afterClosed()
+      .subscribe(r => {
+        console.log(r);
+      })
+
   }
 }

@@ -16,3 +16,6 @@
 .search-button {
     margin-left: auto;
 }
+.clickable-row{
+    cursor:pointer;
+}
