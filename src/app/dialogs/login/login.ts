@@ -31,7 +31,7 @@ export class Login {
     }).subscribe({
       next: ((r: any) => {
         this.msg.set("");
-        this.authServices.setAutentificated();
+                this.authServices.setAutentificated(loginForm.value.userName);
         if (r.role === 'ADMIN')
           this.authServices.setAdmin();
         else

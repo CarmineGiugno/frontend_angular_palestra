@@ -1,1 +1,86 @@
-<p>utente-manager works!</p>
+<div class="container">
+    <mat-card class="example-card mt-4" appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Gestione utenti</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="mt-2">
+
+            <!-- create / edit form -->
+            <h3>{{editUser() == null ? 'Nuovo utente' : 'Modifica utente ' + editUser()}}</h3>
+            <form [formGroup]="utForm" (ngSubmit)="onSubmit()" class="form-row">
+                <mat-form-field>
+                    <mat-label>UserName</mat-label>
+                    <input matInput type="text" formControlName="userName" autocomplete="off">
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" formControlName="pwd" autocomplete="new-password">
+                    @if (editUser() != null) {
+                        <mat-hint>vuota = non cambia</mat-hint>
+                    }
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="email">
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Ruolo</mat-label>
+                    <mat-select formControlName="role">
+                        <mat-option value="USER">USER</mat-option>
+                        <mat-option value="ADMIN">ADMIN</mat-option>
+                    </mat-select>
+                    @if (editUser() != null && isMe(editUser()!)) {
+                        <mat-hint>non puoi cambiare il tuo ruolo</mat-hint>
+                    }
+                </mat-form-field>
+                <button mat-raised-button color="primary" type="submit" [disabled]="utForm.invalid">
+                    {{editUser() == null ? 'Crea' : 'Salva'}}
+                </button>
+                @if (editUser() != null) {
+                    <button mat-button type="button" (click)="annulla()">Annulla</button>
+                }
+            </form>
+
+            @if (msg()) { <div class="errore">{{msg()}}</div> }
+
+            <table class="table table-hover">
+                <thead>
+                    <th>UserName</th>
+                    <th>Email</th>
+                    <th>Ruolo</th>
+                    <th></th>
+                </thead>
+                <tbody>
+                @for (ut of utenti(); track ut.userName) {
+                    <tr [class.in-modifica]="editUser() === ut.userName">
+                        <td>
+                            {{ut.userName}}
+                            @if (isMe(ut.userName)) { <span class="tu">(tu)</span> }
+                        </td>
+                        <td>{{ut.email}}</td>
+                        <td>
+                            <span class="badge" [class.admin]="ut.role === 'ADMIN'" [class.user]="ut.role !== 'ADMIN'">
+                                {{ut.role}}
+                            </span>
+                        </td>
+                        <td class="azioni">
+                            <button mat-icon-button (click)="modifica(ut)" aria-label="modifica">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <!-- span: a disabled button shows no tooltip -->
+                            <span [matTooltip]="isMe(ut.userName) ? 'non puoi eliminare te stesso' : ''">
+                                <button mat-icon-button (click)="elimina(ut)" aria-label="elimina"
+                                        [disabled]="isMe(ut.userName)">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </span>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr><td colspan="4" class="vuoto">Nessun utente</td></tr>
+                }
+                </tbody>
+            </table>
+        </mat-card-content>
+    </mat-card>
+</div>

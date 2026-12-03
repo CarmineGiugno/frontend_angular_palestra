@@ -1,16 +1,47 @@
-.example-container {
-  min-height: 90vh;
-  height: 200px;
-  margin: 10px;
-  border: 1px solid #555;
-  background: #eee;
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 8px;
+  background: var(--mat-sys-surface-container);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
-.active{
-    background-color: grey;
+.brand-icon {
+  color: var(--mat-sys-primary);
+}
+.brand {
+  font: var(--mat-sys-title-large);
+  letter-spacing: 0.02em;
 }
 .example-spacer {
   flex: 1 1 auto;
 }
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  background: var(--mat-sys-surface-container-high);
+  font: var(--mat-sys-label-large);
+}
+.user-chip mat-icon {
+  color: var(--mat-sys-on-surface-variant);
+}
+.example-container {
+  min-height: calc(100vh - 64px);
+  background: var(--mat-sys-surface);
+}
 .side-menu {
-    width: 180px;
+  width: 220px;
+  padding-top: 8px;
+  background: var(--mat-sys-surface-container-low);
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+.side-menu a[mat-list-item] {
+  margin: 2px 8px;
+  border-radius: 999px;
+}
+.content {
+  padding: 16px 24px;
 }

@@ -4,20 +4,29 @@ import { Service, signal } from '@angular/core';
 export class AuthService {
     grant = signal({
         isLogged: false,
-        isAdmin: false
+        isAdmin: false,
+        userName: null as string | null
     });
 
     constructor() {
         // restore the session after a page reload
-        this.grant.set({
-            isLogged: localStorage.getItem("isLogged") === "1",
-            isAdmin: localStorage.getItem("isAdmin") === "1"
-        });
+        const userName = localStorage.getItem("userName");
+        if (localStorage.getItem("isLogged") === "1" && userName) {
+            this.grant.set({
+                isLogged: true,
+                isAdmin: localStorage.getItem("isAdmin") === "1",
+                userName
+            });
+        } else {
+            // old session without userName (or no session): start logged out
+            this.resetAll();
+        }
     }
 
-    setAutentificated(): void {
+    setAutentificated(userName: string): void {
         localStorage.setItem("isLogged", "1");
-        this.grant.update(g => ({ ...g, isLogged: true }));
+        localStorage.setItem("userName", userName);
+        this.grant.update(g => ({ ...g, isLogged: true, userName }));
     }
 
     setAdmin(): void {
@@ -33,6 +42,7 @@ export class AuthService {
     resetAll(): void {
         localStorage.removeItem("isLogged");
         localStorage.removeItem("isAdmin");
-        this.grant.set({ isLogged: false, isAdmin: false });
+        localStorage.removeItem("userName");
+        this.grant.set({ isLogged: false, isAdmin: false, userName: null });
     }
 }

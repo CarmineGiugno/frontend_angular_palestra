@@ -14,14 +14,3 @@
 .azioni {
     text-align: right;
 }
-tr.in-modifica {
-    background: #e8eaf6;
-}
-.vuoto {
-    color: #777;
-    font-style: italic;
-}
-.errore {
-    color: red;
-    margin-bottom: 10px;
-}

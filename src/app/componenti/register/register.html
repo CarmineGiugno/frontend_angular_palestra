@@ -16,7 +16,7 @@
                 <input matInput type="text" name="email" placeholder="vostra mail" ngModel required>
             </mat-form-field>
 
-            <p style="color: red;">{{msg()}}</p>
+            @if (msg()) { <p class="errore">{{msg()}}</p> }
 
             <div class="button-group">
                 <button mat-raised-button color="primary" type="submit" 
@@ -24,4 +24,4 @@
             </div>
        </form> 
 
-</div><p>register works!</p>
+

@@ -8,10 +8,11 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import { AuthService } from '../../auth/auth-service';
 import { UtilitiesServices } from '../../services/utilities-services';
 import { Login } from '../../dialogs/login/login';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 @Component({
   imports: [MatSidenavModule, MatListModule, RouterLink, RouterOutlet, RouterLinkActive, 
-    MatIconModule, MatButtonModule, MatToolbarModule],
+    MatIconModule, MatButtonModule, MatToolbarModule, MatTooltipModule],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',

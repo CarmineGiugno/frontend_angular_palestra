@@ -27,7 +27,7 @@ export class Register {
       role:'USER'
     }).subscribe({
       next:((r:any) => {
-        this.routing.navigate(['login'])
+        this.routing.navigate(['dash'])
       }),
       error:((r:any) => {
          this.msg.set(r.error.msg);
