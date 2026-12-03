@@ -1,0 +1,28 @@
+<div class="container dialog-container">
+    <button mat-icon-button mat-dialog-close class="dialog-close-btn">
+        <mat-icon>close</mat-icon>
+    </button>
+    <h2 mat-dialog-title>
+        {{socio.certificato ? 'Aggiorna' : 'Nuovo'}} certificato – {{socio.cognome}} {{socio.nome}}
+    </h2>
+    <mat-dialog-content class="center-content">
+        <form [formGroup]="certForm" (ngSubmit)="onSubmit()" class="form-container">
+            <mat-form-field>
+                <mat-label>Data certificato</mat-label>
+                <input matInput type="date" formControlName="dataCertificato">
+            </mat-form-field>
+
+            <mat-button-toggle-group formControlName="tipo" aria-label="Tipo certificato">
+                <mat-button-toggle [value]="false">Normale</mat-button-toggle>
+                <mat-button-toggle [value]="true">Agonistico</mat-button-toggle>
+            </mat-button-toggle-group>
+
+            @if (msg()) { <div>{{msg()}}</div> }
+
+            <div class="button-group">
+                <button mat-raised-button color="primary" type="submit"
+                        [disabled]="certForm.invalid">Salva</button>
+            </div>
+        </form>
+    </mat-dialog-content>
+</div>

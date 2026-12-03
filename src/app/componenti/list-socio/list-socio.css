@@ -25,3 +25,13 @@
     align-items: center;
     width: 100%;
 }
+
+.badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+.badge.valido   { background: #e6f4ea; color: #1e7e34; }
+.badge.scaduto  { background: #fdecea; color: #b3261e; }
+.badge.mancante { background: #eeeeee; color: #555; }

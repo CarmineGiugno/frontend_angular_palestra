@@ -51,26 +51,38 @@
             <table class="table table-stripped">
                 <thead>
                     <th>Cognome</th>
-				    <th>nome</th>
-				    <th>Email</th>
-				    <th>Codice fiscale</th>
-				    <th>Certificato Medico</th>
-				    <th>Abbonamento</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Codice fiscale</th>
+                    <th>Certificato</th>
+                    <th>Scadenza</th>
+                    <th>Stato</th>
+                    <th>Abbonamento</th>
                 </thead>
                 <tbody>
-        @for (socio of socioList; track socio.id){
+                @for (socio of soci(); track socio.id) {
                     <tr (click)="onSocioSelected(socio)" class="clickable-row">
-                        <td>{{socio.nome}}</td>
                         <td>{{socio.cognome}}</td>
+                        <td>{{socio.nome}}</td>
                         <td>{{socio.email}}</td>
                         <td>{{socio.codiceFiscale}}</td>
-                        <td>
-                            {{socio.certificato == null ? 'senza' : socio.certificato.tipo }}
-                        </td>      
+                        @if (socio.certInfo; as ci) {
+                            <td>{{ci.tipo}}</td>
+                            <td>{{ci.scadenza | date:'dd/MM/yyyy'}}</td>
+                            <td>
+                                <span class="badge" [class.scaduto]="ci.scaduto" [class.valido]="!ci.scaduto">
+                                    {{ci.scaduto ? 'scaduto' : 'valido'}}
+                                </span>
+                            </td>
+                        } @else {
+                            <td>senza</td>
+                            <td>-</td>
+                            <td><span class="badge mancante">mancante</span></td>
+                        }
                         <td>{{socio.abbonamento?.length > 0 ? 'abbonamenti attivi' : 'nessun abbonamento'}}</td>
                     </tr>
-        }
-                </tbody>    
+                }
+                </tbody>
             </table>
         </mat-card-content>
 

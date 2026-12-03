@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import {MatLabel, MatSelectModule} from '@angular/material/select';
@@ -13,10 +13,12 @@ import { SceltaUpdate } from '../../dialogs/scelta-update/scelta-update';
 import { SocioUpdate } from '../../dialogs/socio-update/socio-update';
 import {MatDividerModule} from '@angular/material/divider';
 import { AuthService } from '../../auth/auth-service';
+import { CertificatoUpdate } from '../certificato-update/certificato-update';
+import { DatePipe } from '@angular/common';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatLabel, MatFormFieldModule, MatSelectModule, 
-    FormsModule, MatInputModule, MatIconModule, MatDividerModule ],
+    FormsModule, MatInputModule, MatIconModule, MatDividerModule, DatePipe ],
   selector: 'app-list-socio',
   styleUrl: './list-socio.css',
   templateUrl: './list-socio.html',
@@ -25,11 +27,27 @@ export class ListSocio implements OnInit{
   private readonly socioS = inject(SocioServices);
   private readonly attivitaS = inject(AttivitaServices);
   private readonly util = inject(UtilitiesServices);
-  private readonly auth   = inject(AuthService);
+  protected readonly auth   = inject(AuthService);
   
   nome:any = null;
   cognome:any = null;
   attivita:any = null;
+
+  soci = computed(() =>
+    (this.socioS.socio() ?? []).map((s: any) => ({
+      ...s,
+      certInfo: this.certInfo(s.certificato)
+    }))
+  );
+
+  private certInfo(c: any) {
+    if (!c?.dataCertificato) return null;
+    const scadenza = new Date(c.dataCertificato);
+    scadenza.setFullYear(scadenza.getFullYear() + 1);   // validity: 1 year
+    const oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    return { tipo: c.tipo, scadenza, scaduto: scadenza < oggi };
+  }
 
   ngOnInit(): void {
     this.socioS.list();
@@ -59,12 +77,13 @@ export class ListSocio implements OnInit{
       dialogRef.afterClosed()
         .subscribe(r => {
           console.log(r);
-          if (r === 'update') this.eseguoUpdate(row)
+          if (r === 'update') this.eseguoUpdate(row);
+          if (r === 'certificato') this.eseguoCertificato(row);
         })
 
     }
-
   }
+
   eseguoUpdate(row:any){
     let dialogRef = this.util.openDialog(SocioUpdate,
       {
@@ -77,6 +96,10 @@ export class ListSocio implements OnInit{
         maxHeight: '100vw'
       }
     )
+  }
+
+  eseguoCertificato(row: any) {
+  this.util.openDialog(CertificatoUpdate, { socio: row }, { width: '500px', maxWidth: '90vw' });
   }
 
   newSocio(){
