@@ -19,7 +19,7 @@ import { AbbonamentoUpdate } from '../abbonamento-update/abbonamento-update';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatLabel, MatFormFieldModule, MatSelectModule, 
-    FormsModule, MatInputModule, MatIconModule, MatDividerModule, DatePipe, AbbonamentoUpdate ],
+    FormsModule, MatInputModule, MatIconModule, MatDividerModule, DatePipe ],
   selector: 'app-list-socio',
   styleUrl: './list-socio.css',
   templateUrl: './list-socio.html',

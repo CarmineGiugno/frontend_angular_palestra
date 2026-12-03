@@ -1,0 +1,27 @@
+.container{
+    display:flex;
+    justify-content: center;
+    width: 100%;
+}
+.example-card{
+    width: 100%;
+}
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.azioni {
+    text-align: right;
+}
+tr.in-modifica {
+    background: #e8eaf6;
+}
+.vuoto {
+    color: #777;
+    font-style: italic;
+}
+.errore {
+    color: red;
+    margin-bottom: 10px;
+}

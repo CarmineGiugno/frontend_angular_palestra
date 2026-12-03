@@ -1,1 +1,55 @@
-<p>attivita works!</p>
+<div class="container">
+    <mat-card class="example-card mt-4" appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Gestione attività</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="mt-2">
+
+            <!-- create / edit form -->
+            <form [formGroup]="attForm" (ngSubmit)="onSubmit()" class="form-row">
+                <mat-form-field>
+                    <mat-label>Descrizione</mat-label>
+                    <input matInput type="text" formControlName="descrizione" maxlength="100">
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Prezzo (€)</mat-label>
+                    <input matInput type="number" min="0" step="1" formControlName="prezzo">
+                </mat-form-field>
+                <button mat-raised-button color="primary" type="submit" [disabled]="attForm.invalid">
+                    {{editID() == null ? 'Crea' : 'Salva'}}
+                </button>
+                @if (editID() != null) {
+                    <button mat-button type="button" (click)="annulla()">Annulla</button>
+                }
+            </form>
+
+            @if (msg()) { <div class="errore">{{msg()}}</div> }
+
+            <table class="table table-stripped">
+                <thead>
+                    <th>Descrizione</th>
+                    <th>Prezzo</th>
+                    <th></th>
+                </thead>
+                <tbody>
+                @for (att of attivitaList; track att.id) {
+                    <tr [class.in-modifica]="editID() === att.id">
+                        <td>{{att.descrizione}}</td>
+                        <td>{{att.prezzo | currency:'EUR'}}</td>
+                        <td class="azioni">
+                            <button mat-icon-button (click)="modifica(att)" aria-label="modifica">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button (click)="elimina(att)" aria-label="elimina">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr><td colspan="3" class="vuoto">Nessuna attività</td></tr>
+                }
+                </tbody>
+            </table>
+        </mat-card-content>
+    </mat-card>
+</div>
