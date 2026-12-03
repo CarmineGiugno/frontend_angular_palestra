@@ -5,5 +5,5 @@ import { AuthService } from './auth-service';
 export const autentificazioneGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
 
-  return authService.isAutentificated();
+  return authService.grant().isLogged;
 };

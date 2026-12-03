@@ -5,5 +5,5 @@ import { AuthService } from './auth-service';
 export const adminGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
 
-  return authService.isRoleAdmin();
+  return authService.grant().isAdmin;
 };

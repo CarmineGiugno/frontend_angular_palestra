@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { Dashboard } from './componenti/dashboard/dashboard';
-import { Login } from './componenti/login/login';
 import { Register } from './componenti/register/register';
 import { ListSocio } from './componenti/list-socio/list-socio';
 import { Attivita } from './componenti/attivita/attivita';
@@ -15,6 +14,5 @@ export const routes: Routes = [
         {path:'attivita', component:Attivita , canActivate:[adminGuard]},
         {path:'utenteManager', component:UtenteManager, canActivate: [adminGuard]}
     ]},
-    {path: 'login', component:Login},
     {path: 'register', component:Register}
 ];

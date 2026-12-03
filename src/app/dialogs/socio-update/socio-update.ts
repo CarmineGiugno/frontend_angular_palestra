@@ -1,13 +1,11 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { SocioServices } from '../../services/socio-services';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { email } from '@angular/forms/signals';
-import { AuthService } from '../../auth/auth-service';
 
 @Component({
     imports: [MatButtonModule, MatIconModule, MatDialogModule, FormsModule, ReactiveFormsModule,
@@ -21,7 +19,6 @@ export class SocioUpdate implements OnInit{
   private readonly data = inject(MAT_DIALOG_DATA);
   private readonly dialogRef = inject(MatDialogRef<SocioUpdate>);
   private readonly socioS = inject(SocioServices);
-  private readonly dialog = inject(MatDialog);
 
   
   socio: any = signal<any>(null);

@@ -2,7 +2,7 @@
     <mat-card class="example-card mt-4" appearance="outlined">
         <mat-card-header class="header-row">
             <mat-card-title>Elenco Soci</mat-card-title>
-            @if (auth.isLogged()){
+            @if (auth.grant().isLogged){
               <button mat-raised-button color="primary" (click)="newSocio()">Create</button>
             }
         </mat-card-header>

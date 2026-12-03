@@ -6,7 +6,7 @@
   <span class="example-spacer"></span>
 
   <button matIconButton class="example-icon" aria-label="login"
-            [routerLink]="['/login']">
+            (click)="login()">
     <mat-icon>login</mat-icon>
   </button>
 
@@ -16,10 +16,10 @@
   </button>
 </mat-toolbar>
 <mat-drawer-container class="example-container">
-  <mat-drawer mode="side" [opened]="auth.isRoleAdmin()" class="side-menu">
+  <mat-drawer mode="side" [opened]="auth.grant().isAdmin" class="side-menu">
     <mat-list role="list">
         <mat-list-item role="listitem" routerLink="listSocio" [routerLinkActive]="'active'">List Socio</mat-list-item>
-        @if (auth.isRoleAdmin()){
+        @if (auth.grant().isAdmin){
         <mat-list-item role="listitem" routerLink="attivita" [routerLinkActive]="'active'">Attività</mat-list-item>
         <mat-list-item role="listitem" routerLink="utenteManager" [routerLinkActive]="'active'">Gestione utente</mat-list-item>
         }

@@ -6,6 +6,8 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import { AuthService } from '../../auth/auth-service';
+import { UtilitiesServices } from '../../services/utilities-services';
+import { Login } from '../../dialogs/login/login';
 
 @Component({
   imports: [MatSidenavModule, MatListModule, RouterLink, RouterOutlet, RouterLinkActive, 
@@ -17,7 +19,14 @@ import { AuthService } from '../../auth/auth-service';
 export class Dashboard {
   public readonly auth:AuthService = inject(AuthService);
   private readonly routing:Router = inject(Router);
+  private readonly util:UtilitiesServices = inject(UtilitiesServices);
 
+  login(){
+    this.util.openDialog(Login, {}, {
+      width: '500px',
+      disableClose: false
+    });
+  }
 
   logout(){
     this.auth.resetAll();

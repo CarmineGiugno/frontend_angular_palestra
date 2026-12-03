@@ -66,7 +66,7 @@ export class ListSocio implements OnInit{
   }
 
   onSocioSelected(row:any){
-    if (this.auth.isLogged()){
+    if (this.auth.grant().isLogged){
       console.log(row);
       let dialogRef = this.util.openDialog(SceltaUpdate, null, {
         width: '400px',
