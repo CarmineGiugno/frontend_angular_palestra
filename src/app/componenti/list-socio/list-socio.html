@@ -79,7 +79,18 @@
                             <td>-</td>
                             <td><span class="badge mancante">mancante</span></td>
                         }
-                        <td>{{socio.abbonamento?.length > 0 ? 'abbonamenti attivi' : 'nessun abbonamento'}}</td>
+                        <td>
+                            @if (socio.abboInfo.attivi > 0) {
+                                <span class="badge valido">
+                                    {{socio.abboInfo.attivi}} {{socio.abboInfo.attivi === 1 ? 'attivo' : 'attivi'}}
+                                </span>
+                                fino al {{socio.abboInfo.scadenza | date:'dd/MM/yyyy'}}
+                            } @else if (socio.abboInfo.totale > 0) {
+                                <span class="badge scaduto">nessuno attivo</span>
+                            } @else {
+                                <span class="badge mancante">nessuno</span>
+                            }
+                        </td>
                     </tr>
                 }
                 </tbody>

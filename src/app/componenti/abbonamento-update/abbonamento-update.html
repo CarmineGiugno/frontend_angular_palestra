@@ -1,0 +1,86 @@
+<div class="container dialog-container">
+    <button mat-icon-button mat-dialog-close class="dialog-close-btn">
+        <mat-icon>close</mat-icon>
+    </button>
+    <h2 mat-dialog-title>Abbonamenti – {{socio.cognome}} {{socio.nome}}</h2>
+
+    <mat-dialog-content>
+        <!-- list of subscriptions -->
+        @for (abbo of abbonamenti(); track abbo.id) {
+            <div class="abbo-card" [class.in-modifica]="editID() === abbo.id">
+                <div class="abbo-header">
+                    <div>
+                        <strong>Dal {{abbo.dataAbbonamento | date:'dd/MM/yyyy'}}</strong>
+                        al {{abbo.scadenza | date:'dd/MM/yyyy'}}
+                        ({{abbo.durataAbbonamento}} mesi)
+                        <span class="badge" [class.valido]="abbo.stato === 'attivo'"
+                              [class.scaduto]="abbo.stato === 'scaduto'"
+                              [class.futuro]="abbo.stato === 'da iniziare'">
+                            {{abbo.stato}}
+                        </span>
+                    </div>
+                    <div>
+                        <button mat-icon-button (click)="modifica(abbo)" aria-label="modifica">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-icon-button (click)="elimina(abbo)" aria-label="elimina">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <mat-chip-set aria-label="Attività">
+                    @for (att of abbo.attivita; track att.id) {
+                        <mat-chip (removed)="rimuoviAttivita(abbo, att)">
+                            {{att.descrizione}}
+                            <button matChipRemove [attr.aria-label]="'rimuovi ' + att.descrizione">
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip>
+                    } @empty {
+                        <span class="vuoto">nessuna attività</span>
+                    }
+                </mat-chip-set>
+
+                <div class="add-row">
+                    <mat-form-field subscriptSizing="dynamic">
+                        <mat-label>Aggiungi attività</mat-label>
+                        <mat-select [(ngModel)]="attivitaScelta[abbo.id]">
+                            @for (at of attivitaDisponibili(abbo); track at.id) {
+                                <mat-option [value]="at.id">{{at.descrizione}}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                    <button mat-mini-fab (click)="aggiungiAttivita(abbo)"
+                            [disabled]="!attivitaScelta[abbo.id]" aria-label="aggiungi attività">
+                        <mat-icon>add</mat-icon>
+                    </button>
+                </div>
+            </div>
+        } @empty {
+            <p class="vuoto">Nessun abbonamento</p>
+        }
+
+        <mat-divider></mat-divider>
+
+        <!-- create / edit form -->
+        <h3>{{editID() == null ? 'Nuovo abbonamento' : 'Modifica abbonamento'}}</h3>
+        <form [formGroup]="abboForm" (ngSubmit)="onSubmit()" class="form-row">
+            <mat-form-field>
+                <mat-label>Data inizio</mat-label>
+                <input matInput type="date" formControlName="dataAbbonamento">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Durata (mesi)</mat-label>
+                <input matInput type="number" min="1" formControlName="durataAbbonamento">
+            </mat-form-field>
+            <button mat-raised-button color="primary" type="submit"
+                    [disabled]="abboForm.invalid">{{editID() == null ? 'Crea' : 'Salva'}}</button>
+            @if (editID() != null) {
+                <button mat-button type="button" (click)="annulla()">Annulla</button>
+            }
+        </form>
+
+        @if (msg()) { <div class="errore">{{msg()}}</div> }
+    </mat-dialog-content>
+</div>

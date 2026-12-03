@@ -15,10 +15,11 @@ import {MatDividerModule} from '@angular/material/divider';
 import { AuthService } from '../../auth/auth-service';
 import { CertificatoUpdate } from '../certificato-update/certificato-update';
 import { DatePipe } from '@angular/common';
+import { AbbonamentoUpdate } from '../abbonamento-update/abbonamento-update';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatLabel, MatFormFieldModule, MatSelectModule, 
-    FormsModule, MatInputModule, MatIconModule, MatDividerModule, DatePipe ],
+    FormsModule, MatInputModule, MatIconModule, MatDividerModule, DatePipe, AbbonamentoUpdate ],
   selector: 'app-list-socio',
   styleUrl: './list-socio.css',
   templateUrl: './list-socio.html',
@@ -36,7 +37,8 @@ export class ListSocio implements OnInit{
   soci = computed(() =>
     (this.socioS.socio() ?? []).map((s: any) => ({
       ...s,
-      certInfo: this.certInfo(s.certificato)
+      certInfo: this.certInfo(s.certificato),
+      abboInfo: this.abboInfo(s.abbonamento)
     }))
   );
 
@@ -47,6 +49,26 @@ export class ListSocio implements OnInit{
     const oggi = new Date();
     oggi.setHours(0, 0, 0, 0);
     return { tipo: c.tipo, scadenza, scaduto: scadenza < oggi };
+  }
+
+  // active subscriptions = start date <= today <= start date + duration (months)
+  private abboInfo(lista: any[] | null | undefined) {
+    const oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    const scadenze = (lista ?? [])
+      .filter(a => a?.dataAbbonamento && new Date(a.dataAbbonamento + 'T00:00:00') <= oggi)   // local midnight, not UTC
+      .map(a => {
+        const scadenza = new Date(a.dataAbbonamento + 'T00:00:00');
+        scadenza.setMonth(scadenza.getMonth() + (a.durataAbbonamento ?? 0));
+        return scadenza;
+      })
+      .filter(scadenza => scadenza >= oggi);
+    return {
+      totale: lista?.length ?? 0,
+      attivi: scadenze.length,
+      // the furthest end date among the active ones
+      scadenza: scadenze.length ? new Date(Math.max(...scadenze.map(d => d.getTime()))) : null
+    };
   }
 
   ngOnInit(): void {
@@ -79,6 +101,7 @@ export class ListSocio implements OnInit{
           console.log(r);
           if (r === 'update') this.eseguoUpdate(row);
           if (r === 'certificato') this.eseguoCertificato(row);
+          if (r === 'abbonamento') this.eseguoAbbonamento(row);
         })
 
     }
@@ -114,6 +137,10 @@ export class ListSocio implements OnInit{
         maxHeight: '100vw'
       }
     )
+  }
+
+  eseguoAbbonamento(row: any) {
+    this.util.openDialog(AbbonamentoUpdate, { socio: row }, { width: '800px', maxWidth: '90vw' });
   }
   
 }

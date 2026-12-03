@@ -1,0 +1,45 @@
+.dialog-container {
+    position: relative;
+}
+.dialog-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+}
+.abbo-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+.abbo-card.in-modifica {
+    border-color: #3f51b5;
+}
+.abbo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.add-row, .form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+.vuoto {
+    color: #777;
+    font-style: italic;
+}
+.errore {
+    color: red;
+}
+.badge {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.85em;
+}
+.badge.valido  { background: #e6f4ea; color: #1e7e34; }
+.badge.scaduto { background: #fdecea; color: #b3261e; }
+.badge.futuro  { background: #e8f0fe; color: #1a56c4; }
